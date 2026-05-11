@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MukundaKatta/lorem",
+  "description": "MCP server: generate lorem ipsum filler text by paragraphs, sentences, or words.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/MukundaKatta/lorem-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/MukundaKatta/lorem-mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@mukundakatta/lorem-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
