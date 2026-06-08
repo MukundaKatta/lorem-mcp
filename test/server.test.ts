@@ -41,6 +41,12 @@ test('rejects out-of-range count', () => {
   assert.throws(() => generate({ unit: 'words', count: 1000 }));
 });
 
+test('rejects non-integer count', () => {
+  assert.throws(() => generate({ unit: 'words', count: 2.5 }));
+  assert.throws(() => generate({ unit: 'words', count: NaN as unknown as number }));
+  assert.throws(() => generate({ unit: 'words', count: undefined as unknown as number }));
+});
+
 test('every sentence ends with a period', () => {
   const out = generate({ unit: 'sentences', count: 5 });
   for (const s of out.split(/(?<=\.)\s+/)) {

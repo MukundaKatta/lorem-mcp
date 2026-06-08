@@ -76,7 +76,9 @@ function genParagraph(rng: () => number, startWithLorem: boolean): string {
 }
 
 export function generate(opts: GenerateOpts): string {
-  if (opts.count < 1 || opts.count > 500) throw new Error('count must be in [1, 500]');
+  if (!Number.isInteger(opts.count) || opts.count < 1 || opts.count > 500) {
+    throw new Error('count must be an integer in [1, 500]');
+  }
   const rng = makeRng(opts.seed ?? SEED_DEFAULT);
   const startWithLorem = opts.start_with_lorem ?? true;
   switch (opts.unit) {
